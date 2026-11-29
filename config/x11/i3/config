@@ -148,8 +148,10 @@ bindsym $mod+Shift+Tab exec rofi -show run -p "Exec" -disable-history -theme $HO
 # ========== Autostart ==========
 exec --no-startup-id i3-msg "workspace 1;exec --no-startup-id $term" 
 exec --no-startup-id i3-msg "workspace 1" 
-# exec --no-startup-id picom &
+exec --no-startup-id picom &
 exec --no-startup-id dunst &
+exec --no-startup-id eww-x11 daemon &
+exec --no-startup-id eww-x11 open bar &
 exec --no-startup-id pulseaudio --start &
 exec --no-startup-id exec brightnessctl set 40%
 exec --no-startup-id dex --autostart --environment i3
@@ -157,7 +159,7 @@ exec --no-startup-id dex --autostart --environment i3
 exec_always --no-startup-id xfce4-power-manager &
 exec_always --no-startup-id autotiling &
 exec_always --no-startup-id alttab -d 1 -font "xft:GeistMono Nerd Font-11" &
-exec_always --no-startup-id $HOME/.config/i3/polybar.sh
+# exec_always --no-startup-id $HOME/.config/i3/polybar.sh
 exec_always --no-startup-id sleep 2.5 && $HOME/.config/i3/polybarStateCheck.sh
 
 # Background Set
@@ -187,7 +189,7 @@ for_window [class="Thunar" title="File Operation Progress"] floating enable, sti
 # for_window [title="app_launcher"] floating enable, resize set 600 300, move position center
 # for_window [title="Eww - bar"] floating enable
 
-for_window [class="hydra"] floating enable, resize set width 600 px height 200 px, move position center
+for_window [class="misterdownloadmanager"] floating enable, resize set width 800 px height 500 px, move position center
 
 for_window [class="firefox" title="Library"] sticky enable, resize set width 600 px height 200 px, border pixel 2
 for_window [class="FirefoxHack"] floating enable, resize set width 600 px height 400 px, border pixel 2
@@ -196,6 +198,7 @@ for_window [class="FirefoxHack"] floating enable, resize set width 600 px height
 gaps outer 5
 gaps inner 5
 gaps bottom 0
+gaps top 0
 
 workspace 5 gaps vertical 50
 workspace 5 gaps horizontal 75

@@ -31,11 +31,26 @@ function coding() {
 }
 
 function yd() {
+  VIDEO_DOWNLOAD_DIR="/mnt/windows/Videos/Youtube/"
+
   if [[ $2 != "" ]]; then
-    yt-dlp -S vcodec:avc,res:720,ext:mp4 $1 --cookies-from-browser chromium:$HOME/.local/share/qutebrowser --js-runtime node -o "$2%(title)s.%(ext)s"
-    return 0
+     yt-dlp \
+    -S "vcodec:avc,res:720,ext:mp4" \
+    --cookies-from-browser "firefox:$HOME/.mozilla/firefox/8meu2y15.default-release-1" \
+    --js-runtime node \
+    --extractor-args "youtube:player_js_variant=tv" \
+    -o "$2%(title)s.%(ext)s" \
+    "$1"
+
+     return 0
   fi
-  yt-dlp -S vcodec:avc,res:720,ext:mp4 $1 --cookies-from-browser chromium:$HOME/.local/share/qutebrowser --js-runtime node -o "/mnt/windows/Videos/Youtube/%(title)s.%(ext)s"
+     yt-dlp \
+    -S "vcodec:avc,res:720,ext:mp4" \
+    --cookies-from-browser "firefox:$HOME/.mozilla/firefox/8meu2y15.default-release-1" \
+    --js-runtime node \
+    --extractor-args "youtube:player_js_variant=tv" \
+    -o "$VIDEO_DOWNLOAD_DIR%(title)s.%(ext)s" \
+    "$1"
   # yt-dlp -S vcodec:avc,res:720,ext:mp4 $1 --cookies-from-browser firefox:$HOME/.mozilla/firefox/ --js-runtime node -o "$HOME/Videos/Youtube/%(title)s.%(ext)s"
 }
 

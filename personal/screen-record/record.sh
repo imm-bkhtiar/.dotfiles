@@ -5,8 +5,8 @@ DATE=$(date +%Y_%m_%d_%H_%M)
 KEYBOARD_SOUND="$HOME/.local/wayvibes/soundpacks/cherrymx-brown-pbt"
 
 GPU_MODE=false
-WEBCAM=true
-MIC=true
+WEBCAM=false
+MIC=false
 
 # ============== Audio Device ==================
 # INTERNAL_AUDIO_DEVICE="alsa_output.pci-0000_00_14.2.analog-stereo.monitor"

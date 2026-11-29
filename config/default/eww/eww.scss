@@ -1,0 +1,74 @@
+$transparent:  rgba(0,0,0,0);
+$background:  #282A2E;
+$background-half-transparent:  rgba(40, 42, 46, 0.3);
+$foreground: #C6CCE5;
+$foreground2: #7C8CAE;
+$border: #475055;
+
+*{
+  all: unset ;
+  background-color: $transparent;
+  font-family: "GeistMono Nerd Font", sans-serif;
+  font-size: 14px;
+}
+
+.bar {
+  background-color: $transparent;
+  .bar-content {
+    margin-left: .75rem;
+    margin-right: .75rem;
+    margin-bottom: 5px;
+    background-color: $background;
+    min-height: 24px;
+    border-radius: 25px;
+
+    .workspaces-container {
+      background-color: $background;
+      border-radius: 25px;
+      border: 1px solid $border;
+      .workspaces {
+        font-weight: bold;
+        color: $foreground;
+        margin-left: .75rem;
+        margin-right: .75rem;
+      }
+    }
+
+
+    .battery-container {
+      background-color: $background;
+      border-radius: 25px;
+      border: 1px solid $border;
+      .battery {
+        .text {
+          font-weight: bold;
+        }
+        margin-left: .75rem;
+        margin-right: .75rem;
+      }
+    }
+
+    .control-menu-container {
+      background-color: $background;
+      border-radius: 25px;
+      border: 1px solid $border;
+      .control-menu {
+        font-weight: bold;
+        margin-left: 1.5rem;
+        margin-right: .75rem;
+      }
+    }
+
+    .clock-container {
+      background-color: $foreground2;
+      border-radius: 25px;
+      .clock {
+        font-weight: bold;
+        color: $background;
+        margin-left: .75rem;
+        margin-right: .75rem;
+      }
+    }
+  }
+}
+

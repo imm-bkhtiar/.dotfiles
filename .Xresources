@@ -99,7 +99,7 @@ XTerm*title:                    Terminal
 XTerm*iconHint:                 /home/taviso/.icons/computer_x11.xpm
 
 ! Terminal Colors
-XTerm*vt100.background:     #212121
+XTerm*vt100.background:     #282A2E
 XTerm*vt100.foreground:     #ffffff
 XTerm*cursorColor:          #ffffff
 

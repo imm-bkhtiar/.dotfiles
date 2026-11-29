@@ -1,0 +1,118 @@
+(deflisten workspaces_data
+  :initial "[]"
+  "~/.config/eww/scripts/workspaces.sh"
+)
+
+(defwindow bar
+  :monitor 0
+  :windowtype "dock"
+  :wmignore false
+  :geometry (geometry
+    :x "0px"
+    :y "0px"
+    :width "100%"
+    :height "24px"
+    :anchor "bottom center"
+  )
+  :exclusive true
+  :stacking "fg"
+  (bar)
+)
+
+
+(defwidget bar[]
+  (box :class "bar"
+    (box :class "bar-content"
+      :orientation "h"
+
+      (box 
+        :halign "start"
+        (box :class "workspaces-container"
+          (workspaces)
+        )
+      )
+
+
+      (box 
+        :halign "start"
+      )
+
+      (box 
+        :halign "end"
+        :space-evenly false
+        :spacing 8 
+        (box :class "battery-container" (battery))
+        (box :class "control-menu-container" (control-menu))
+        (box :class "clock-container" (clock))
+      )
+    )
+  )
+)
+
+(defwidget workspaces []
+  (box :class "workspaces"
+       :orientation "h"
+       :space-evenly false
+       :spacing 12
+    (for ws in workspaces_data
+      (button :class "ws-btn 
+        ${ws.focused ? 'focused' : ''} 
+        ${ws.urgent ? 'urgent' : ''}"
+        :onclick "i3-msg workspace number ${ws.num}"
+        "${ws.focused ? " " : ws.name}"
+      )
+    )
+  )
+)
+
+(defwidget clock []
+  (box :class "clock"
+    (label :class "clock-text"
+      :text {formattime(EWW_TIME, "%d - %H:%M")}
+    )
+  )
+)
+
+
+(defwidget control-menu []
+  (eventbox :class "control-menu-event"
+    :cursor "pointer"
+    (button :class "control-menu"
+      (box 
+        :space-evenly false
+        :spacing 6
+        (label :class "text"
+          :text "Menu"
+        )
+        (image :class "menu-icon"
+          :path "./images/arrow-up.svg"
+        )
+      )
+    )
+  )
+)
+
+(deflisten bat_icon
+  :initial "/home/immbkhtiar/.config/eww/images/bat-60.svg"
+  "stdbuf -oL /home/immbkhtiar/.config/eww/scripts/battery.sh icon"
+)
+(defpoll bat_percent
+  :interval "5s"
+  "/home/immbkhtiar/.config/eww/scripts/battery.sh percent"
+)
+
+(defwidget battery []
+  (box :class "battery"
+    :space-evenly false
+    :spacing 6
+    (image :class "icon"
+      :path bat_icon
+      :image-width 18
+      :image-height 18
+    )
+    (label :class "text"
+      :text bat_percent
+    )
+  )
+)
+
