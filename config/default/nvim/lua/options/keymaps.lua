@@ -75,6 +75,10 @@ keymap.set('v', 'p', '"_dP', opts)
 keymap.set("v", '<M-j>', ":m '>+1<CR>gv=gv")
 keymap.set("v", '<M-k>', ":m '<-2<CR>gv=gv")
 
+
+keymap.set("n", "<leader>d", vim.diagnostic.open_float, {silent=true})
+
+
 -- keymap.set('n', '<leader>e', "<cmd>Ex<Cr>", opts)
 -- keymap.set('n', '<leader>e', "<cmd>Oil<Cr>", opts)
 

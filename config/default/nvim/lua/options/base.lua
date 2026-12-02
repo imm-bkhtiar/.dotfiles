@@ -90,6 +90,13 @@ vim.cmd([[
   augroup END
 ]])
 
+vim.diagnostic.config({
+  float = {
+    border = "rounded", -- "single", "double", "rounded", "solid", "shadow"
+    source = "if_many",
+  },
+})
+
 -- vim.cmd("set shell=cmd.exe")
 -- vim.cmd([[let &shell = executable('pwsh') ? 'pwsh' : 'powershell'
 -- 		let &shellcmdflag = '-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues[''Out-File:Encoding'']=''utf8'';$PSStyle.OutputRendering=''plaintext'';Remove-Alias -Force -ErrorAction SilentlyContinue tee;'

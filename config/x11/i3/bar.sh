@@ -2,9 +2,10 @@
 
 # Terminate already running bar instances
 killall -q polybar
+killall -q eww-x11
 
 # Wait until the processes have been shut down
-while pgrep -u $UID -x polybar >/dev/null; do
+while pgrep -u $UID -x $1 >/dev/null; do
   sleep 1; 
 done
 
@@ -15,6 +16,12 @@ if [[ ! -f $cacheFileState ]]; then
 fi
 
 # Launch polybar
-polybar &
-sleep 0.2
-$HOME/.config/i3/polybarStateCheck.sh
+if [[ $1 == "eww" ]]; then
+  eww-x11 daemon
+  eww-x11 open bar &
+else
+  polybar &
+  sleep 0.2
+  $HOME/.config/i3/polybarStateCheck.sh
+fi
+

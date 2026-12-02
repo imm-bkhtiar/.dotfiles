@@ -1,6 +1,6 @@
 $transparent:  rgba(0,0,0,0);
 $background:  #282A2E;
-$background-half-transparent:  rgba(40, 42, 46, 0.3);
+$background-half-transparent:  rgba(40, 42, 46, 1);
 $foreground: #C6CCE5;
 $foreground2: #7C8CAE;
 $border: #475055;
@@ -68,6 +68,29 @@ $border: #475055;
         margin-left: .75rem;
         margin-right: .75rem;
       }
+    }
+  }
+}
+
+
+.control-menu-content-container {
+  background-color: $background;
+  color: $foreground;
+  border: 2px solid $foreground2;
+  border-radius: 12px;
+  padding: 8px;
+  .top {
+    .battery-container {
+      border: 1px solid $border;
+      border-radius: 8px;
+      padding: 12px;
+    }
+  }
+  .bottom {
+    border: 1px solid $border;
+    border-radius: 8px;
+    .battery-container {
+      border: 1px solid $border;
     }
   }
 }

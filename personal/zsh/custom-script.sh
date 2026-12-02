@@ -78,3 +78,18 @@ function btw() {
   echo "Boot To Windows......"
   systemctl reboot
 }
+
+function btk() {
+  echo "Setting Boot To Windows ( BTW ) Next"
+  sleep 2
+  sudo efibootmgr -n 0005
+  sleep 1
+  echo "Boot To Windows"
+  sleep 1
+  echo "Boot To Windows.."
+  sleep 1
+  echo "Boot To Windows...."
+  sleep 1
+  echo "Boot To Windows......"
+  systemctl reboot
+}

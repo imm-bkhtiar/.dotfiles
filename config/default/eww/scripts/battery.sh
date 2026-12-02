@@ -31,8 +31,10 @@ if [ "$1" == "icon" ]; then
                 echo "$ICON_DIR/bat-60.svg"
             elif [ "$CAPACITY" -ge 40 ]; then
                 echo "$ICON_DIR/bat-40.svg"
-            elif [ "$CAPACITY" -ge 10 ]; then
+            elif [ "$CAPACITY" -ge 20 ]; then
                 echo "$ICON_DIR/bat-20.svg"
+            elif [ "$CAPACITY" -ge 10 ]; then
+                echo "$ICON_DIR/bat-10.svg"
             else
                 echo "$ICON_DIR/bat-0.svg"
             fi

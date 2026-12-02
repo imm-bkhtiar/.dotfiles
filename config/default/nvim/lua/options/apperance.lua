@@ -16,6 +16,7 @@ local function setColor(color)
   vim.api.nvim_set_hl(0, "NormalFloat", { bg = 'none'})
   vim.api.nvim_set_hl(0, "MasonBorder", { fg = "#C6CCE5", bg = 'none'})
   vim.api.nvim_set_hl(0, "LazyBorder", { fg = "#C6CCE5", bg = 'none'})
+  vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#C6CCE5", bg = "none" })
   -- vim.api.nvim_set_hl(0, "", { bg = 'none'})
   --
   vim.api.nvim_set_hl(0, "cursorline", { bg = 'none'})
@@ -47,6 +48,12 @@ local function setColor(color)
   vim.api.nvim_set_hl(0, "NeoTreeIndentMarker", {fg = "#373B41", bg = "none"})
   vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", {fg = "#de5959", bg = "none"})
   vim.api.nvim_set_hl(0, "NeoTreeGitModified", {fg = "#72a787", bg = "none"})
+
+  -- Warna teks di dalam floating window berdasarkan tingkat keparahan
+  vim.api.nvim_set_hl(0, "DiagnosticFloatingError", { fg = "#f7768e" })
+  vim.api.nvim_set_hl(0, "DiagnosticFloatingWarn",  { fg = "#e0af68" })
+  vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo",  { fg = "#0db9d7" })
+  vim.api.nvim_set_hl(0, "DiagnosticFloatingHint",  { fg = "#1abc9c" })
 end
 
 

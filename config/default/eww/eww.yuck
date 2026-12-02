@@ -27,14 +27,13 @@
 
       (box 
         :halign "start"
-        (box :class "workspaces-container"
-          (workspaces)
-        )
+        (box :class "workspaces-container" (workspaces))
       )
 
 
       (box 
-        :halign "start"
+        :halign "center"
+        :text "hello"
       )
 
       (box 
@@ -77,6 +76,7 @@
 (defwidget control-menu []
   (eventbox :class "control-menu-event"
     :cursor "pointer"
+    :onclick "eww-x11 open --toggle control-menu-popup"
     (button :class "control-menu"
       (box 
         :space-evenly false
@@ -103,6 +103,7 @@
 
 (defwidget battery []
   (box :class "battery"
+    :halign "center"
     :space-evenly false
     :spacing 6
     (image :class "icon"
@@ -116,3 +117,55 @@
   )
 )
 
+
+
+;; ------- Control Menu Widget ------- 
+(defwindow control-menu-popup 
+  :monitor 0
+  :geometry (geometry :x "-10px"
+    :y "-35px"
+    :width "300px"
+    :height "200px"
+    :anchor "bottom right"
+  )
+  :stacking "fg"
+  :windowtype "dialog"
+  :wm-ignore true
+  (control-menu-content)
+)
+
+(defwidget control-menu-content []
+  (box :class "control-menu-content-container" 
+    :space-evenly false
+    :spacing 8
+    :orientation "v"
+    (box :class "top"
+      :orientation "v"
+      :spacing 8
+      :space-evenly false
+      (box :class "column-1"
+        :valign "start"
+        :orientation "h"
+        :space-evenly true
+        :spacing 10 
+        (box :class "battery-container" (battery))
+        (box :class "battery-container" (battery))
+      )
+      (box :class "column-1"
+        :valign "start"
+        :orientation "h"
+        :space-evenly true
+        :spacing 10 
+        (box :class "battery-container" (battery))
+        (box :class "battery-container" (battery))
+      )
+    )
+
+    (box :class "bottom"
+      :valign "end"
+      :vexpand true
+      :space-evenly false
+      (box :class "battery-container"(battery))
+    )
+  )
+)
