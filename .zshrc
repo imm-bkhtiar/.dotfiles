@@ -71,4 +71,3 @@ PS1="${user}  \$(is_root) ${white}:: ${dir}  %2~/ ${white}:: ${git} \$(
 source $HOME/.dotfiles/personal/zsh/custom-script.sh
 source $HOME/.dotfiles/personal/zsh/custom-alias.sh
 source $HOME/.dotfiles/personal/zsh/z-master/z.sh
-$HOME/.dotfiles/personal/zsh/todo.js

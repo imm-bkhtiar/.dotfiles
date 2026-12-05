@@ -76,7 +76,7 @@ bindsym $mod+Shift+s exec flameshot gui
 bindsym $mod+Shift+w exec --no-startup-id $HOME/.dotfiles/personal/screen-record/onCam.sh
 bindsym Mod1+r exec --no-startup-id $HOME/.dotfiles/personal/screen-record/record.sh
 bindsym $mod+Return exec --no-startup-id $term
-bindsym $mod+n exec $HOME/.config/rofi/modules/noteMenu/noteMenu.sh
+bindsym $mod+n exec $HOME/.config/rofi/modules/noteMenu/noteMenu.sh >> /tmp/men.debug.log
 bindsym $mod+c exec $HOME/.config/rofi/modules/configMenu/configMenu.sh
 
 # Brightness and Volume settings

@@ -21,7 +21,7 @@ elif [[ "$XDG_SESSION_TYPE" == "x11" ]]; then
 fi
 
 if [[ $selected != "" ]]; then
-  kitty --title "MyNote" sh -c "nvim '$rodir/$selected'"
+  kitty --title "MyNote" -- nvim "$rodir/$selected"
 else
   exit
 fi

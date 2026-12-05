@@ -1,39 +1,46 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
+    event = { "BufReadPre", "BufNewFile" },
     build = ":TSUpdate",
     config = function()
       require "configs.treesitter"
-    end
+    end,
   },
   {
     "neovim/nvim-lspconfig",
+    event = { "BufReadPre", "BufNewFile" },
     config = function()
       -- require "configs.lsp"
-    end
+    end,
   },
   {
     "mason-org/mason.nvim",
+    cmd = { "Mason", "MasonInstall", "MasonUpdate", "MasonLog" },
+    event = { "BufReadPre", "BufNewFile" },
     dependencies = {
       "mason-org/mason-lspconfig.nvim",
-      "neovim/nvim-lspconfig"
+      "neovim/nvim-lspconfig",
     },
     config = function()
       require "configs.mason"
-    end
+    end,
   },
   {
     "saghen/blink.cmp",
+    event = { "InsertEnter", "CmdlineEnter" },
     dependencies = {
-      'brenoprata10/nvim-highlight-colors',
+      "brenoprata10/nvim-highlight-colors",
     },
-    version = '1.*',
-    config = function ()
+    version = "1.*",
+    enabled = true,
+    config = function()
       require "configs.blinkcmp"
-    end
+    end,
   },
   {
     "L3MON4D3/LuaSnip",
+    event = "InsertEnter",
     dependencies = { "rafamadriz/friendly-snippets" },
     version = "v2.3",
     build = "make install_jsregexp",
@@ -43,7 +50,7 @@ return {
   },
   {
     "ziontee113/color-picker.nvim",
-    lazy = false,
+    cmd = { "PickColor", "PickColorInsert" },
     config = function()
       require "configs.color_picker"
     end,
@@ -51,81 +58,79 @@ return {
   {
     "shellRaining/hlchunk.nvim",
     event = { "BufReadPre", "BufNewFile" },
-    config = function ()
+    config = function()
       require "configs.hlchunk"
-    end
+    end,
   },
   {
     "nvim-telescope/telescope.nvim",
+    cmd = "Telescope",
     dependencies = {
-      "nvim-lua/plenary.nvim"
+      "nvim-lua/plenary.nvim",
     },
-    config = function ()
+    config = function()
       require "configs.telescope"
-    end
+    end,
   },
   {
     "ThePrimeagen/harpoon",
     dependencies = {
-      "nvim-lua/plenary.nvim"
+      "nvim-lua/plenary.nvim",
     },
     branch = "harpoon2",
     enabled = false,
-    config = function ()
+    config = function()
       require "configs.harpoon"
-    end
+    end,
   },
   {
-    'numToStr/Comment.nvim',
-    config = function ()
-      require "configs.comment"
-    end
+    "numToStr/Comment.nvim",
+    keys = {
+      { "gc", mode = { "n", "v" }, desc = "Comment toggle linewise" },
+      { "gb", mode = { "n", "v" }, desc = "Comment toggle blockwise" },
+    },
+    lazy = false,
+    enabled = false, 
+    config = function()
+    end,
   },
   {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
+    cmd = "Neotree",
+    lazy = false,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
-      "nvim-tree/nvim-web-devicons", -- optional, but recommended
+      "nvim-tree/nvim-web-devicons",
     },
-    lazy = false, -- neo-tree will lazily load itself
-    config = function ()
+    config = function()
       require "configs.neotree"
-    end
+    end,
   },
   {
-      'MeanderingProgrammer/render-markdown.nvim',
-      dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },            -- if you use the mini.nvim suite
-      ---@module 'render-markdown'
-      ---@type render.md.UserConfig
-      opts = {},
-      config = function ()
-        require "configs.markdown_render"
-      end
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.nvim" },
+    ---@module 'render-markdown'
+    ---@type render.md.UserConfig
+    opts = {},
+    config = function()
+      require "configs.markdown_render"
+    end,
   },
   {
-    'laytan/cloak.nvim',
-    config = function ()
+    "laytan/cloak.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    config = function()
       require "configs.cloak"
-    end
+    end,
   },
   {
     "jiaoshijie/undotree",
-    config = function ()
+    cmd = { "UndotreeToggle", "UndotreeOpen", "UndotreeClose" },
+    config = function()
       require "configs.undotree"
-    end
+    end,
   },
 }
-  -- {
-  --   "iamcco/markdown-preview.nvim",
-  --   cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-  --   build = "cd ~/.local/share/nvim/lazy/markdown-preview.nvim/ && npm install",
-  --   init = function()
-  --     vim.g.mkdp_filetypes = { "markdown" }
-  --   end,
-  --   ft = { "markdown" },
-  --   config = function()
-  --     require "configs.markdown_preview"
-  --   end
-  -- },

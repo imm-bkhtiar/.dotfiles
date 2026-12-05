@@ -75,7 +75,6 @@ keymap.set('v', 'p', '"_dP', opts)
 keymap.set("v", '<M-j>', ":m '>+1<CR>gv=gv")
 keymap.set("v", '<M-k>', ":m '<-2<CR>gv=gv")
 
-
 keymap.set("n", "<leader>d", vim.diagnostic.open_float, {silent=true})
 
 
