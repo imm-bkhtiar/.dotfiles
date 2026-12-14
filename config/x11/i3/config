@@ -70,13 +70,13 @@ bindsym $mod+m exec $HOME/.dotfiles/personal/rofi-menu/rofi-menu.sh "Music"
 bindsym $mod+a exec $HOME/.dotfiles/personal/rofi-menu/rofi-menu.sh "Anime"
 bindsym $mod+s exec $HOME/.dotfiles/personal/rofi-menu/rofi-menu.sh "Series"
 
-bindsym $mod+e exec dolphin
+bindsym $mod+e exec --no-startup-id dolphin
 bindsym $mod+b exec firefox
 bindsym $mod+Shift+s exec flameshot gui
 bindsym $mod+Shift+w exec --no-startup-id $HOME/.dotfiles/personal/screen-record/onCam.sh
 bindsym Mod1+r exec --no-startup-id $HOME/.dotfiles/personal/screen-record/record.sh
 bindsym $mod+Return exec --no-startup-id $term
-bindsym $mod+n exec $HOME/.config/rofi/modules/noteMenu/noteMenu.sh >> /tmp/men.debug.log
+bindsym $mod+n exec --no-startup-id $HOME/.config/rofi/modules/noteMenu/noteMenu.sh >> /tmp/men.debug.log
 bindsym $mod+c exec $HOME/.config/rofi/modules/configMenu/configMenu.sh
 
 # Brightness and Volume settings
@@ -147,12 +147,13 @@ bindsym $mod+Shift+Tab exec rofi -show run -p "Exec" -disable-history -theme $HO
 
 
 # ========== Autostart ==========
-exec --no-startup-id i3-msg "workspace 1;exec --no-startup-id $term" 
-exec --no-startup-id i3-msg "workspace 1" 
+exec --no-startup-id exec $term &
+exec --no-startup-id $HOME/.local/bin/firefox &
+
 exec --no-startup-id picom &
 exec --no-startup-id dunst &
 exec --no-startup-id pulseaudio --start &
-exec --no-startup-id exec brightnessctl set 40%
+exec --no-startup-id exec brightnessctl set 30%
 exec --no-startup-id dex --autostart --environment i3
 # exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i $HOME/BAKHTIAR/Photos/wallpaper/wallpaper15v2.png --nofork 
 exec_always --no-startup-id xfce4-power-manager &
@@ -166,7 +167,6 @@ exec_always --no-startup-id nitrogen --restore
 # exec --no-startup-id feh --bg-fill "$HOME/BAKHTIAR/Photos/wallpaper/wallpaper11.png"
 
 # ========== Window Behavior ==========
-for_window [class="Thunar"] floating enable
 for_window [class="Pcmanfm"] floating enable
 for_window [class="org.nickvision.tubeconverter.gnome"] floating enable
 for_window [class="obs"] floating enable
@@ -184,15 +184,21 @@ for_window [class="mpv"] floating enable, resize set width 1200 px height 700 px
 for_window [class="mpv" title="webcam"] floating enable, sticky enable, resize set height 200 px, move position 1092 px 10 px, border pixel 2  
 for_window [class="mpv" title="private"] floating enable, resize set height 150 px, move position center
 
-for_window [class="dolphin"] floating enable 
+for_window [class="dolphin"] floating enable
+assign [class="dolphin" title="^(Copying|Moving|Deleting|Preparing|Trashing|Extracting).*— Dolphin$"] $ws3
+
+for_window [class="Thunar"] floating enable
 for_window [class="Thunar" title="File Operation Progress"] floating enable, sticky enable, move absolute position 10 px 10 px, border pixel 2
+assign [class="Thunar"] $ws3
 
 # for_window [title="app_launcher"] floating enable, resize set 600 300, move position center
 # for_window [title="Eww - bar"] floating enable
 
 for_window [class="misterdownloadmanager"] floating enable, resize set width 800 px height 500 px, move position center
+assign [class="misterdownloadmanager" title="^(?!(Duplicate download link|Download File Info)).*$"] $ws9
 
 for_window [class="firefox" title="Library"] sticky enable, resize set width 600 px height 200 px, border pixel 2
+assign [class="firefox"] $ws2
 for_window [class="FirefoxHack"] floating enable, resize set width 600 px height 400 px, border pixel 2
 
 # ========== Gaps ==========

@@ -5,7 +5,7 @@
     margin-right: .75rem;
     margin-bottom: 5px;
     background-color: $background;
-    min-height: 24px;
+    min-height: 22px;
     border-radius: 25px;
 
     .workspaces-container {
@@ -20,6 +20,18 @@
       }
     }
 
+    .volume-container {
+      background-color: $background;
+      border-radius: 25px;
+      border: 1px solid $border;
+      .volume {
+        .text {
+          font-weight: bold;
+        }
+        margin-left: .75rem;
+        margin-right: .75rem;
+      }
+    }
 
     .internet-container {
       background-color: $background;

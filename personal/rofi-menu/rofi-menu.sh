@@ -20,7 +20,12 @@ selected=$(
       rofi -dmenu -i -p "mpv" -theme $HOME/.config/rofi/config_flat.rasi
 )
 
+
+
 if [[ $selected != "" && $1 != "Music" ]]; then
+  MPV_PID=$(pgrep -u $UID -x mpv)
+  kill -SIGQUIT $MPV_PID
+
   mpv "$rodir/$selected"
 elif [[ $selected != "" && $1 == "Music" ]]; then
   systemctl --user start mpd

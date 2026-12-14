@@ -11,7 +11,7 @@
     :x "0px"
     :y "0px"
     :width "100%"
-    :height "24px"
+    :height "22px"
     :anchor "bottom center"
   )
   :exclusive true
@@ -40,6 +40,7 @@
         :halign "end"
         :space-evenly false
         :spacing 8 
+        (box :class "volume-container" (volume))
         (box :class "internet-container" (internet))
         (box :class "battery-container" (battery))
         (box :class "control-menu-container" (control-menu))
@@ -124,9 +125,26 @@
 
 (defwidget internet []
   (box :class "internet ${wifi_net.level}"
-    :tooltip "tooltip: ${wifi_net.speed}"
+    :tooltip "Speed : ${wifi_net.speed}"
     (label :class "icon"
       :text {wifi_net.icon}
+    )
+  )
+)
+
+(deflisten vol_state :initial '{"icon":"󰕿","vol":0,"muted":false,"class":"normal"}'
+  "~/.config/eww/scripts/volume.sh")
+
+(defwidget volume []
+  (eventbox :onscroll "pactl set-sink-volume @DEFAULT_SINK@ { {} == 'up' ? '+5%' : '-5%' }"
+    :onclick "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    (box :class "volume ${vol_state.class}"
+      :orientation "h"
+      :space-evenly false
+      :spacing 8 
+      :tooltip "Volume: ${vol_state.vol}%${vol_state.muted ? ' (Muted)' : ''}"
+      (label :class "icon" :text {vol_state.icon})
+      (label :class "text" :text "${vol_state.muted ? '0' : vol_state.vol}%")
     )
   )
 )
