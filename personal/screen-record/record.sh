@@ -4,8 +4,8 @@ OUT="/mnt/windows/Videos/Screen_Record"
 DATE=$(date +%Y_%m_%d_%H_%M)
 KEYBOARD_SOUND="$HOME/.local/wayvibes/soundpacks/cherrymx-brown-pbt"
 
-GPU_MODE=false
-WEBCAM=false
+GPU_MODE=true
+WEBCAM=true
 MIC=false
 
 # ============== Audio Device ==================

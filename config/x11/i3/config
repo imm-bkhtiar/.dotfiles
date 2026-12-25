@@ -48,7 +48,7 @@ client.focused_inactive $statuslinebg $statuslinebg $color2 $statuslinebg $statu
 # set $term "xterm"
 # set $term "st"
 set $term "kitty"
-set $statusbar "eww"
+set $statusbar "polybar"
 
 set $ws1 "1"
 set $ws2 "2"
@@ -145,6 +145,13 @@ bindsym $mod+Tab exec rofi -show drun -p "Apps" -disable-history -theme $HOME/.c
 bindsym $mod+Shift+Tab exec rofi -show run -p "Exec" -disable-history -theme $HOME/.config/rofi/config_flat.rasi
 # bindsym $mod+Tab exec --no-startup-id xterm -T "app_launcher" -e bash -c "$HOME/.local/bin/app-launcher"
 
+# Lempar window aktif ke scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Munculkan / sembunyikan scratchpad
+bindsym $mod+minus scratchpad show
+# bindsym $mod+minus exec --no-startup-id i3-msg 'scratchpad show' && i3-msg '[floating] floating disable'
+bindsym $mod+v exec --no-startup-id rofi -modi "clipboard:$HOME/.local/bin/greenclip print" -show clipboard -run-command '{cmd}' -theme $HOME/.config/rofi/config_flat.rasi
 
 # ========== Autostart ==========
 exec --no-startup-id exec $term &
@@ -152,6 +159,7 @@ exec --no-startup-id $HOME/.local/bin/firefox &
 
 exec --no-startup-id picom &
 exec --no-startup-id dunst &
+exec --no-startup-id greenclip daemon &
 exec --no-startup-id pulseaudio --start &
 exec --no-startup-id exec brightnessctl set 30%
 exec --no-startup-id dex --autostart --environment i3
@@ -175,7 +183,6 @@ for_window [class="Xarchiver"] floating enable
 for_window [class="Gpick"] floating enable
 for_window [class="emoji_picker"] floating enable
 for_window [class="qBittorrent" title="^(?!qBit).*"] floating enable, border pixel 2
-for_window [class="^.*"] border pixel 2.5 
 for_window [class="kitty" title="MyNote"] floating enable, resize set width 1000 px height 500 px, move position center
 for_window [class="ONLYOFFICE" instance="DesktopEditors"] border pixel 1
 
@@ -195,12 +202,13 @@ assign [class="Thunar"] $ws3
 # for_window [title="Eww - bar"] floating enable
 
 for_window [class="misterdownloadmanager"] floating enable, resize set width 800 px height 500 px, move position center
-assign [class="misterdownloadmanager" title="^(?!(Duplicate download link|Download File Info)).*$"] $ws9
+assign [class="misterdownloadmanager" title="^(?!(Duplicate download link|Download File Info|Download video from a page)).*$"] $ws9
 
 for_window [class="firefox" title="Library"] sticky enable, resize set width 600 px height 200 px, border pixel 2
 assign [class="firefox"] $ws2
 for_window [class="FirefoxHack"] floating enable, resize set width 600 px height 400 px, border pixel 2
 
+for_window [class="^.*"] border pixel 1 
 # ========== Gaps ==========
 gaps outer 5
 gaps inner 5

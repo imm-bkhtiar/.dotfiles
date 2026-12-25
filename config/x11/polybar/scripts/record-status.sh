@@ -5,21 +5,23 @@ check_pid() {
 }
 
 if check_pid /tmp/recpid; then
-    REC="%{F#00ff00}󰑊 REC%{F-}"
+    REC="%{F#98c379} REC%{F-}"
+    if check_pid /tmp/aupid; then
+      MIC="%{F#98c379}󰍬 MIC%{F-}"
+    else
+      MIC="%{F#e06c75}󰍭 MIC%{F-}"
+    fi
+
+    if check_pid /tmp/campid; then
+      CAM="%{F#98c379}󰖠 CAM%{F-}"
+    else
+      CAM="%{F#e06c75}󱜷 CAM%{F-}"
+    fi
+
+    echo "| $REC  $MIC  $CAM |"
 else
     REC=""
+    echo "$REC  $MIC  $CAM"
 fi
 
-if check_pid /tmp/aupid; then
-    MIC="%{F#00ff00}󰍬 MIC%{F-}"
-else
-    MIC=""
-fi
 
-if check_pid /tmp/campid; then
-    CAM="%{F#00ff00}󰖠 CAM%{F-}"
-else
-    CAM=""
-fi
-
-echo "$REC   $MIC   $CAM"

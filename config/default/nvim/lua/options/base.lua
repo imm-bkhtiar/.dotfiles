@@ -49,6 +49,7 @@ vim.opt.wildignore:append { '*/node_modules/*' }
 vim.opt.formatoptions:append({"r"})
 vim.opt.splitkeep = 'cursor'
 vim.opt.updatetime = 50
+-- vim.opt.showtabline = 2
 -- vim.opt.colorcolumn = "80"
 
 -- netrw settings

@@ -1,0 +1,47 @@
+(deflisten notifs :initial "[]"
+  "python3 ~/.config/eww/scripts/notif-daemon.py"
+)
+
+(defwindow notification
+  :class "notification"
+  :monitor 0
+  :geometry (geometry :x "-10px"
+    :y "-35px"
+    :anchor "bottom right"
+  )
+  :stacking "fg"
+  :windowtype "dialog"
+  :wm-ignore true
+  (content)
+)
+
+(defwidget content []
+  (box :orientation "v" :spacing 8 :space-evenly false
+    (for n in notifs
+      (box :orientation "v" :spacing 6 :space-evenly false :class "notif-item"
+        (box :orientation "h" :spacing 8 :space-evenly false
+          (image
+            :visible {n.icon != ""}
+            :path {n.icon}
+            :image-width 36
+            :image-height 36
+          )
+          (box :orientation "v" :spacing 2 :space-evenly false :hexpand true
+            (label :text "${n.title}" :xalign 0)
+            (label :text "${n.body}" :xalign 0 :wrap true :limit-width 120)
+          )
+        )
+        (box
+          :orientation "h"
+          :spacing 6
+          (for act in {n.actions}
+            (button
+              :onclick "dbus-send --session --type=method_call --dest=org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.InvokeAction uint32:${n.id} string:\"${act.key}\""
+              "${act.label}"
+            )
+          )
+        )
+      )
+    )
+  )
+)

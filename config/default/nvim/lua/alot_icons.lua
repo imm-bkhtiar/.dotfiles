@@ -368,8 +368,8 @@ return {
     clock = "󰥔",
     calendar = "",
 
-    cpu = "",
-    memory = "",
+    cpu = " ",
+    memory = " ",
   },
 
 

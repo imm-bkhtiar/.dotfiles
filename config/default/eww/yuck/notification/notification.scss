@@ -1,0 +1,49 @@
+.notification{
+  .notif-item {
+    background-color: rgba(24, 24, 37, 0.92);
+    color: #cdd6f4;
+    border: 1px solid rgba(137, 180, 250, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .notif-item image {
+    border-radius: 8px;
+  }
+
+  .notif-item label {
+    font-size: 13px;
+  }
+
+  /* Label pertama di kolom teks biasanya title (Whatsapp : Username) */
+  .notif-item box > box > label:first-child {
+    font-weight: bold;
+    color: #89b4fa;
+    font-size: 13px;
+  }
+
+  /* Label kedua biasanya body pesan */
+  .notif-item box > box > label:last-child {
+    color: #bac2de;
+    font-size: 12px;
+  }
+
+  .notif-item button {
+    background-color: rgba(137, 180, 250, 0.16);
+    color: #cdd6f4;
+    border: 1px solid rgba(137, 180, 250, 0.3);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .notif-item button:hover {
+    background-color: rgba(137, 180, 250, 0.32);
+    color: #ffffff;
+  }
+
+  .notif-item button:active {
+    background-color: #89b4fa;
+    color: #11111b;
+  }
+}

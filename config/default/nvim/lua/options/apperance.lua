@@ -57,5 +57,5 @@ local function setColor(color)
 end
 
 
-setColor("challenger_deep")
+setColor("catppuccin")
 

@@ -1,64 +1,83 @@
 #!/usr/bin/env python3
+
+import asyncio
 import json
-import time
-import dbus
-import dbus.service
-from dbus.mainloop.glib import DBusGMainLoop
-from gi.repository import GLib
+from dbus_next.aio import MessageBus
+from dbus_next.service import ServiceInterface, method, signal
 
-NOTIF_BUS_NAME = "org.freedesktop.Notifications"
-NOTIF_OBJ_PATH = "/org/freedesktop/Notifications"
 
-notifications = []
-next_id = 1
+class NotificationServer(ServiceInterface):
+    def __init__(self):
+        super().__init__("org.freedesktop.Notifications")
+        self._next_id = 1
 
-def emit():
-    print(json.dumps(notifications, ensure_ascii=False), flush=True)
+    # Dipanggil otomatis oleh aplikasi atau `notify-send` saat notif masuk
+    @method()
+    def Notify(
+        self,
+        app_name: "s",
+        replaces_id: "u",
+        app_icon: "s",
+        summary: "s",
+        body: "s",
+        actions: "as",
+        hints: "a{sv}",
+        expire_timeout: "i",
+    ) -> "u":
+        notif_id = replaces_id if replaces_id != 0 else self._next_id
+        if replaces_id == 0:
+            self._next_id += 1
 
-class NotificationServer(dbus.service.Object):
-    def __init__(self, bus):
-        bus_name = dbus.service.BusName(NOTIF_BUS_NAME, bus=bus)
-        super().__init__(bus_name, NOTIF_OBJ_PATH)
+        # Ambil hints seperti urgency (0 = low, 1 = normal, 2 = critical)
+        clean_hints = {k: v.value for k, v in hints.items()}
 
-    @dbus.service.method(NOTIF_BUS_NAME, in_signature="susssasa{sv}i", out_signature="u")
-    def Notify(self, app_name, replaces_id, app_icon, summary, body, actions, hints, expire_timeout):
-        global next_id, notifications
-        notif_id = int(replaces_id) if replaces_id else next_id
-        if not replaces_id:
-            next_id += 1
-
-        item = {
+        payload = {
             "id": notif_id,
-            "app": str(app_name),
-            "summary": str(summary),
-            "body": str(body),
-            "time": time.strftime("%H:%M"),
+            "app": app_name,
+            "icon": app_icon,
+            "summary": summary,
+            "body": body,
+            "actions": actions,
+            "timeout": expire_timeout,
+            "urgency": clean_hints.get("urgency", 1),
         }
 
-        # Ganti jika replaces_id sama, atau tambahkan ke paling atas
-        notifications = [n for n in notifications if n["id"] != notif_id]
-        notifications.insert(0, item)
-        emit()
-        return dbus.UInt32(notif_id)
+        # Cetak 1 baris JSON + flush agar langsung terbaca eww deflisten
+        print(json.dumps(payload), flush=True)
+        return notif_id
 
-    @dbus.service.method(NOTIF_BUS_NAME, in_signature="u", out_signature="")
-    def CloseNotification(self, notif_id):
-        global notifications
-        notifications = [n for n in notifications if n["id"] != int(notif_id)]
-        emit()
+    @method()
+    def CloseNotification(self, id: "u"):
+        self.NotificationClosed(id, 3)
 
-    @dbus.service.method(NOTIF_BUS_NAME, in_signature="", out_signature="as")
-    def GetCapabilities(self):
-        return ["body"]
+    @method()
+    def GetCapabilities(self) -> "as":
+        return ["body", "actions", "persistence"]
 
-    @dbus.service.method(NOTIF_BUS_NAME, in_signature="", out_signature="ssss")
-    def GetServerInformation(self):
-        return ("eww-notif-daemon", "custom", "0.1", "1.2")
+    @method()
+    def GetServerInformation(self) -> "ssss":
+        return ["eww-notifd-py", "custom", "0.1.0", "1.2"]
+
+    @signal()
+    def NotificationClosed(self, id: "u", reason: "u") -> "uu":
+        return [id, reason]
+
+    @signal()
+    def ActionInvoked(self, id: "u", action_key: "s") -> "us":
+        return [id, action_key]
+
+
+async def main():
+    bus = await MessageBus().connect()
+    server = NotificationServer()
+    bus.export("/org/freedesktop/Notifications", server)
+
+    # Klaim nama service (pastikan dunst mati dulu)
+    await bus.request_name("org.freedesktop.Notifications")
+
+    print(json.dumps({"status": "ready"}), flush=True)
+    await asyncio.get_running_loop().create_future()
+
 
 if __name__ == "__main__":
-    DBusGMainLoop(set_as_default=True)
-    session_bus = dbus.SessionBus()
-    server = NotificationServer(session_bus)
-    emit()
-    loop = GLib.MainLoop()
-    loop.run()
+    asyncio.run(main())

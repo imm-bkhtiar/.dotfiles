@@ -2,16 +2,11 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     event = { "BufReadPre", "BufNewFile" },
+    branch = "main",
     build = ":TSUpdate",
+    lazy = false,
     config = function()
       require "configs.treesitter"
-    end,
-  },
-  {
-    "neovim/nvim-lspconfig",
-    event = { "BufReadPre", "BufNewFile" },
-    config = function()
-      -- require "configs.lsp"
     end,
   },
   {
@@ -65,6 +60,7 @@ return {
   {
     "nvim-telescope/telescope.nvim",
     cmd = "Telescope",
+    lazy = false,
     dependencies = {
       "nvim-lua/plenary.nvim",
     },
@@ -73,32 +69,11 @@ return {
     end,
   },
   {
-    "ThePrimeagen/harpoon",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    branch = "harpoon2",
-    enabled = false,
-    config = function()
-      require "configs.harpoon"
-    end,
-  },
-  {
-    "numToStr/Comment.nvim",
-    keys = {
-      { "gc", mode = { "n", "v" }, desc = "Comment toggle linewise" },
-      { "gb", mode = { "n", "v" }, desc = "Comment toggle blockwise" },
-    },
-    lazy = false,
-    enabled = false, 
-    config = function()
-    end,
-  },
-  {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
     cmd = "Neotree",
     lazy = false,
+    enabled = true,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
@@ -128,7 +103,6 @@ return {
   },
   {
     "jiaoshijie/undotree",
-    cmd = { "UndotreeToggle", "UndotreeOpen", "UndotreeClose" },
     config = function()
       require "configs.undotree"
     end,
