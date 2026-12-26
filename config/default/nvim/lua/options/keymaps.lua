@@ -30,8 +30,8 @@ keymap.set('n', '<Left>', ':vertical resize -1<CR>', opts)
 keymap.set('n', '<Right>', ':vertical resize +3<CR>', opts)
 
 -- Buffers
-keymap.set('n', '<S-l>', ':bnext<CR>', opts)
-keymap.set('n', '<S-h>', ':bprevious<CR>', opts)
+-- keymap.set('n', '<S-l>', ':bnext<CR>', opts)
+-- keymap.set('n', '<S-h>', ':bprevious<CR>', opts)
 keymap.set('n', '<leader>x', ':bdelete!<CR>', opts) -- close buffer
 keymap.set('n', '<leader>b', '<cmd> enew <CR>', opts) -- new buffer
 
@@ -103,3 +103,34 @@ end)
 --         vim.cmd('silent! write')
 --     end
 -- })
+--
+
+local function cycle_editor_buf(dir)
+  local cur = vim.api.nvim_get_current_buf()
+  local bufs = {}
+
+  for _, b in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted then
+      local is_term = vim.bo[b].buftype == "terminal" or vim.b[b].term_role == "bottom"
+      if not is_term or b == cur then
+        table.insert(bufs, b)
+      end
+    end
+  end
+
+  if #bufs <= 1 then return end
+
+  local idx = 1
+  for i, b in ipairs(bufs) do
+    if b == cur then
+      idx = i
+      break
+    end
+  end
+
+  local next_idx = ((idx - 1 + dir) % #bufs) + 1
+  vim.api.nvim_set_current_buf(bufs[next_idx])
+end
+
+vim.keymap.set("n", "<S-h>", function() cycle_editor_buf(-1) end, { desc = "Prev editor buffer (skip terminal)" })
+vim.keymap.set("n", "<S-l>", function() cycle_editor_buf(1) end, { desc = "Next editor buffer (skip terminal)" })
