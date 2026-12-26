@@ -1,7 +1,7 @@
 # Created by newuser for 5.9
-# Default Settings export ZSH="$HOME/.oh-my-zsh"
+# Default Settings export ZSH="/home/immbkhtiar/.oh-my-zsh"
 # source $ZSH/oh-my-zsh.sh
-export ZSH="$HOME/.oh-my-zsh"
+export ZSH="/home/immbkhtiar/.oh-my-zsh"
 ENABLE_CORRECTION="true"
 zstyle ":completion:*" matcher-list "m:{a-zA-Z}={A-Za-z}"
 
@@ -24,17 +24,17 @@ unsetopt correct_all
 # bun completions
 [ -s "/home/immbkhtiar/.bun/_bun" ] && source "/home/immbkhtiar/.bun/_bun"
 
-export BUN_INSTALL="$HOME/.bun"
+export BUN_INSTALL="/home/immbkhtiar/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$PATH:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
-export PATH="$PATH:$HOME/build/nvim-linux-x86_64/bin"
+export PATH="$PATH:/home/immbkhtiar/build/nvim-linux-x86_64/bin"
 export PATH="$PATH:/usr/sbin"
-export PATH="$PATH:$HOME/.local/bin"
-export PATH="$PATH:$HOME/.local/kitty.app/bin"
-export PATH="$PATH:$HOME/.local/go/bin"
-export PATH="$PATH:$HOME/.cargo/bin"
-export PATH="$PATH:$HOME/.dotnet/"
-export NVM_DIR="$HOME/.nvm"
+export PATH="$PATH:/home/immbkhtiar/.local/bin"
+export PATH="$PATH:/home/immbkhtiar/.local/kitty.app/bin"
+export PATH="$PATH:/home/immbkhtiar/.local/go/bin"
+export PATH="$PATH:/home/immbkhtiar/.cargo/bin"
+export PATH="$PATH:/home/immbkhtiar/.dotnet/"
+export NVM_DIR="/home/immbkhtiar/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
@@ -68,6 +68,6 @@ setopt PROMPT_SUBST
 PS1="${user}  \$(is_root) ${white}:: ${dir}  %2~/ ${white}:: ${git} \$(get_git_branch) ${normal}> "
 
 # Custom Function
-source $HOME/.dotfiles/personal/zsh/custom-script.sh
-source $HOME/.dotfiles/personal/zsh/custom-alias.sh
-source $HOME/.dotfiles/personal/zsh/z-master/z.sh
+source /home/immbkhtiar/.dotfiles/personal/zsh/custom-script.sh
+source /home/immbkhtiar/.dotfiles/personal/zsh/custom-alias.sh
+source /home/immbkhtiar/.dotfiles/personal/zsh/z-master/z.sh
