@@ -1,3 +1,6 @@
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 require("neo-tree").setup({
   close_if_last_window = true, -- Close Neo-tree if it is the last window left open
   popup_border_style = "rounded",
@@ -85,3 +88,4 @@ require("neo-tree").setup({
 })
 
 vim.keymap.set('n', '<leader>e', ':Neotree toggle<CR>', { silent = true })
+

@@ -247,7 +247,7 @@ return {
     enum = "",
     struct = "󰙅",
 
-    function = "󰊕",
+    function_icon = "󰊕",
     constructor = "",
 
     module = "󰏗",

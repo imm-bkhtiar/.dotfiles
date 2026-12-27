@@ -52,14 +52,6 @@ vim.opt.updatetime = 50
 -- vim.opt.showtabline = 2
 -- vim.opt.colorcolumn = "80"
 
--- netrw settings
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
--- vim.g.netrw_fastmap = 0
-vim.g.netrw_banner = 1 -- set information banner in above :Ex to false
-vim.g.netrw_altv = 1
-vim.g.netrw_liststyle = 0
-
 -- undercurl 
 vim.cmd([[let &t_Cs = "\e[4:3m"]])
 vim.cmd([[let &t_Ce = "\e[4:0m"]])
@@ -99,22 +91,6 @@ vim.diagnostic.config({
   },
 })
 
-vim.api.nvim_create_autocmd({ "BufEnter", "TermEnter", "TermLeave" }, {
-  pattern = "term://*",
-  callback = function(args)
-    -- Lewati terminal tab bawah (indeks run/build)
-    if vim.b[args.buf].term_role == "bottom" then
-      return
-    end
-
-    local pid = vim.b[args.buf].terminal_job_pid
-    if not pid then return end
-    local cwd = vim.fn.resolve("/proc/" .. pid .. "/cwd")
-    if vim.fn.isdirectory(cwd) == 1 then
-      vim.cmd("cd " .. vim.fn.fnameescape(cwd))
-    end
-  end,
-})
 -- vim.cmd("set shell=cmd.exe")
 -- vim.cmd([[let &shell = executable('pwsh') ? 'pwsh' : 'powershell'
 -- 		let &shellcmdflag = '-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues[''Out-File:Encoding'']=''utf8'';$PSStyle.OutputRendering=''plaintext'';Remove-Alias -Force -ErrorAction SilentlyContinue tee;'

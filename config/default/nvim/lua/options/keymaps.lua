@@ -80,6 +80,9 @@ keymap.set("n", "<leader>d", vim.diagnostic.open_float, {silent=true})
 
 -- keymap.set('n', '<leader>e', "<cmd>Ex<Cr>", opts)
 -- keymap.set('n', '<leader>e', "<cmd>Oil<Cr>", opts)
+vim.keymap.set("n", "<leader>e", function()
+  vim.cmd("Explore " .. vim.fn.fnameescape(vim.fn.getcwd(-1, -1)))
+end, { silent = true, desc = "Open netrw at current cwd" })
 
 -- marks
 keymap.set('n', '<leader>am', ':marks<cr>' )
