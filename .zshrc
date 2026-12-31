@@ -64,8 +64,9 @@ function is_root(){
   fi
 }
 
-setopt PROMPT_SUBST
-PS1="${user}  \$(is_root) ${white}:: ${dir}  %2~/ ${white}:: ${git} \$(get_git_branch) ${normal}> "
+# setopt PROMPT_SUBST
+# PS1="${user}  \$(is_root) ${white}:: ${dir}  %2~/ ${white}:: ${git} \$(get_git_branch) ${normal}> "
+source /home/immbkhtiar/.dotfiles/personal/zsh/prompt.sh
 
 # Custom Function
 source /home/immbkhtiar/.dotfiles/personal/zsh/custom-script.sh

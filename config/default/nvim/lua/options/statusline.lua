@@ -43,13 +43,23 @@ function CurrentTime()
     return os.date("󰥔 %H:%M")
 end
 
+function GetParentName()
+  local cwd = vim.fn.getcwd(-1, -1)
+  local root_name = vim.fn.fnamemodify(cwd, ":t")
+  if root_name == "" then
+    root_name = "-"
+  end
+
+  return root_name
+end
+
 vim.opt.statusline = table.concat({
   "%#StatusModeN#",
   "  %{v:lua.Mode()} ",    -- Mode dengan warna
   "%#SeparatorStatus#",
   "",
   "%#StatusPath#",
-  " %{fnamemodify(expand('%:p'), ':h:t')}/%t %M ",
+  " %{v:lua.GetParentName()} ",    -- Mode dengan warna
   "%#SeparatorPath#",
   "",
   "%#StatusGit#",

@@ -30,30 +30,6 @@ function coding() {
   fi
 }
 
-function yd() {
-  VIDEO_DOWNLOAD_DIR="/mnt/windows/Videos/Youtube/"
-
-  if [[ $2 != "" ]]; then
-     yt-dlp \
-    -S "vcodec:avc,res:720,ext:mp4" \
-    --cookies-from-browser "firefox:$HOME/.mozilla/firefox/8meu2y15.default-release-1" \
-    --js-runtime node \
-    --extractor-args "youtube:player_js_variant=tv" \
-    -o "$2%(title)s.%(ext)s" \
-    "$1"
-
-     return 0
-  fi
-     yt-dlp \
-    -S "vcodec:avc,res:720,ext:mp4" \
-    --cookies-from-browser "firefox:$HOME/.mozilla/firefox/8meu2y15.default-release-1" \
-    --js-runtime node \
-    --extractor-args "youtube:player_js_variant=tv" \
-    -o "$VIDEO_DOWNLOAD_DIR%(title)s.%(ext)s" \
-    "$1"
-  # yt-dlp -S vcodec:avc,res:720,ext:mp4 $1 --cookies-from-browser firefox:$HOME/.mozilla/firefox/ --js-runtime node -o "$HOME/Videos/Youtube/%(title)s.%(ext)s"
-}
-
 function yma() {
   yt-dlp -x --audio-format mp3 "$1" \
     --embed-metadata \
@@ -93,3 +69,13 @@ function btk() {
   echo "Boot To Windows......"
   systemctl reboot
 }
+
+function codir() {
+    if [[ $1 != "" ]]; then
+      cd $HOME/BAKHTIAR/source-code/
+    else
+      cd $HOME/BAKHTIAR/source-code/$1
+    fi
+}
+
+source /home/immbkhtiar/.dotfiles/personal/zsh/custom-script/ytdlp.sh
