@@ -11,6 +11,7 @@ zstyle ":completion:*" matcher-list "m:{a-zA-Z}={A-Za-z}"
 plugins=(
   git
   zsh-syntax-highlighting
+  zsh-autosuggestions
   # emoji
   # qrcode
   # zsh-vi-mode
