@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DIR="/home/immbkhtiar/.dotfiles/personal/music-tui"
+DIR="$HOME/.dotfiles/personal/music-tui"
 VENV_PY="$DIR/.venv/bin/python"
 
 if [[ -x "$VENV_PY" ]]; then

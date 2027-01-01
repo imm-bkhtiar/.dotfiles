@@ -46,6 +46,7 @@ MUSIC_DIRS = [
     Path.home() / "Music",
     Path("/mnt/windows/Music/Youtube"),
 ]
+
 AUDIO_EXTS = {".mp3", ".flac", ".m4a", ".opus", ".ogg", ".wav"}
 COVER_TMP = Path("/tmp/music-tui-cover.png")
 
