@@ -17,7 +17,7 @@ APPS_PORTABLE=(
   # "https://github.com/ONLYOFFICE/appimage-desktopeditors/releases/download/v9.3.1/DesktopEditors-x86_64.AppImage"
  
   # Additional Purpose -------
-  "https://github.com/LibreSprite/LibreSprite/releases/download/v1.0/libresprite-Linux--x86_64.AppImage"
+  # "https://github.com/LibreSprite/LibreSprite/releases/download/v1.0/libresprite-Linux--x86_64.AppImage"
   # "https://github.com/localsend/localsend/releases/download/v1.17.0/LocalSend-1.17.0-linux-x86-64.AppImage"
   # "https://github.com/jgraph/drawio-desktop/releases/download/v29.6.1/drawio-x86_64-29.6.1.AppImage"
   # "https://github.com/flameshot-org/flameshot/releases/download/v13.3.0/Flameshot-13.3.0.x86_64.AppImage"
