@@ -1,83 +1,185 @@
--- Definisi warna
-vim.api.nvim_set_hl(0, "StatusModeN", {fg='#282A2E', bg='#C6CCE5', bold = true})
-vim.api.nvim_set_hl(0, "StatusPath", {fg = "none", bg='#3d4757' })
-vim.api.nvim_set_hl(0, "StatusGit", { bg="#373B41"})
-vim.api.nvim_set_hl(0, "StatusNC", {bg="NONE", fg="NONE"})
+local M = {}
 
-vim.api.nvim_set_hl(0, "StatusPosition", {fg='#282A2E', bg='#C6CCE5', bold = true})
-vim.api.nvim_set_hl(0, "StatusFileType", { bg="#373B41"})
+local default_opts = {
+  laststatus = 3,
+  git_refresh_interval = 5000, -- ms fallback cache TTL
+  colors = {
+    accent_fg = "#282A2E",
+    accent_bg = "#C6CCE5",
+    path_fg = "#C6CCE5",
+    path_bg = "#3d4757",
+    git_fg = "#C6CCE5",
+    git_bg = "#373B41",
+    ft_fg = "#C6CCE5",
+    ft_bg = "#373B41",
+    sep_accent = "#C6CCE5",
+    sep_path = "#3d4757",
+    sep_git = "#373B41",
+    bg_none = "NONE",
+  },
+}
 
-vim.api.nvim_set_hl(0, "SeparatorStatus", {bg="#3d4757", fg="#C6CCE5"})
-vim.api.nvim_set_hl(0, "SeparatorPath", {bg="#373B41", fg="#3d4757"})
-vim.api.nvim_set_hl(0, "SeparatorGit", {bg="NONE", fg="#373B41"})
+local state = {
+  opts = vim.deepcopy(default_opts),
+  git_branch = "",
+  git_cwd = nil,
+  git_updated_at = 0,
+}
 
-vim.api.nvim_set_hl(0, "SeparatorPosition", {bg="#3d4757", fg="#C6CCE5"})
-vim.api.nvim_set_hl(0, "SeparatorFileTYpe", {bg="NONE", fg="#373B41"})
+local modes = {
+  n = "NORMAL",
+  no = "O-PENDING",
+  nov = "O-PENDING",
+  noV = "O-PENDING",
+  ["\22"] = "V-BLOCK",
+  niI = "INSERT",
+  niR = "REPLACE",
+  niV = "VIRTUAL",
+  v = "VISUAL",
+  V = "V-LINE",
+  ["\22\19"] = "V-BLOCK",
+  s = "SELECT",
+  S = "S-LINE",
+  ["\19"] = "S-BLOCK",
+  i = "INSERT",
+  ic = "INSERT",
+  ix = "INSERT",
+  R = "REPLACE",
+  Rc = "REPLACE",
+  Rx = "REPLACE",
+  Rv = "V-REPLACE",
+  c = "COMMAND",
+  cv = "EX",
+  ce = "EX",
+  r = "PROMPT",
+  rm = "MORE",
+  ["r?"] = "CONFIRM",
+  ["!"] = "SHELL",
+  t = "TERMINAL",
+}
 
-function Mode()
-  local modes = {
-    n = "NORMAL",
-    i = "INSERT",
-    v = "VISUAL",
-    V = "V-LINE",
-    [""] = "V-BLOCK",
-    c = "COMMAND",
-    R = "REPLACE",
+local function setup_hl(colors)
+  local hl = {
+    StatusModeN = { fg = colors.accent_fg, bg = colors.accent_bg, bold = true },
+    StatusPath = { fg = colors.path_fg, bg = colors.path_bg },
+    StatusGit = { fg = colors.git_fg, bg = colors.git_bg },
+    StatusNC = { fg = "NONE", bg = colors.bg_none },
+    StatusPosition = { fg = colors.accent_fg, bg = colors.accent_bg, bold = true },
+    StatusFileType = { fg = colors.ft_fg, bg = colors.ft_bg },
+
+    SeparatorStatus = { fg = colors.sep_accent, bg = colors.path_bg },
+    SeparatorPath = { fg = colors.sep_path, bg = colors.git_bg },
+    SeparatorGit = { fg = colors.sep_git, bg = colors.bg_none },
+    SeparatorPosition = { fg = colors.sep_accent, bg = colors.path_bg },
+    SeparatorFileType = { fg = colors.sep_git, bg = colors.bg_none },
   }
-  return modes[vim.api.nvim_get_mode().mode] or "UNKNOWN"
+
+  for group, spec in pairs(hl) do
+    vim.api.nvim_set_hl(0, group, spec)
+  end
 end
 
--- Fungsi Git Branch
-function GitBranch()
-    local handle = io.popen("git rev-parse --abbrev-ref HEAD 2>/dev/null")
-    if handle then
-        local branch = handle:read("*l")
-        handle:close()
-        return branch and (" " .. branch) or "!GIT"
-    end
-    return ""
-end
-
--- Fungsi untuk menampilkan jam
-function CurrentTime()
-    return os.date("󰥔 %H:%M")
-end
-
-function GetParentName()
+local function refresh_git_branch(force)
   local cwd = vim.fn.getcwd(-1, -1)
-  local root_name = vim.fn.fnamemodify(cwd, ":t")
-  if root_name == "" then
-    root_name = "-"
+  local now = vim.uv.now()
+
+  if not force
+    and state.git_cwd == cwd
+    and (now - state.git_updated_at) < state.opts.git_refresh_interval
+  then
+    return
   end
 
-  return root_name
+  state.git_cwd = cwd
+  state.git_updated_at = now
+
+  local handle = io.popen("git -C " .. vim.fn.shellescape(cwd) .. " rev-parse --abbrev-ref HEAD 2>/dev/null")
+  if not handle then
+    state.git_branch = ""
+    return
+  end
+
+  local branch = handle:read("*l")
+  handle:close()
+
+  if branch and branch ~= "" then
+    state.git_branch = " " .. branch
+  else
+    state.git_branch = "!GIT"
+  end
 end
 
-vim.opt.statusline = table.concat({
-  "%#StatusModeN#",
-  "  %{v:lua.Mode()} ",    -- Mode dengan warna
-  "%#SeparatorStatus#",
-  "",
-  "%#StatusPath#",
-  " %{v:lua.GetParentName()} ",    -- Mode dengan warna
-  "%#SeparatorPath#",
-  "",
-  "%#StatusGit#",
-  " %{v:lua.GitBranch()} ", -- Git branch dengan warna
-  "%#SeparatorGit#",
-  "",
-  "%#StatusNC#",
-  "%=",                 -- pemisah kiri & tengah
-  "%=",                 -- pemisah kiri & tengah
-  "%#SeparatorFileType#",
-  "",
-  "%#StatusFileType#",
-  " %Y ", -- Filetype dengan warna
-  "%#SeparatorPosition#",
-  "",
-  "%#StatusPosition#",
-  " %l/%L | %c ", -- Line number dengan warna
-  -- "%#StatusModeN#",
-  -- "  %{v:lua.CurrentTime()}  ", -- Jam dengan warna
-})
-vim.opt.laststatus = 3
+function M.mode()
+  local m = vim.api.nvim_get_mode().mode
+  return modes[m] or m:upper()
+end
+
+function M.parent_name()
+  local cwd = vim.fn.getcwd(-1, -1)
+  local root_name = vim.fn.fnamemodify(cwd, ":t")
+  return root_name ~= "" and root_name or "-"
+end
+
+function M.git_branch()
+  refresh_git_branch(false)
+  return state.git_branch
+end
+
+function M.current_time()
+  return os.date("󰥔 %H:%M")
+end
+
+local function build_statusline()
+  return table.concat({
+    "%#StatusModeN#",
+    "  %{v:lua.require('options.statusline').mode()} ",
+    "%#SeparatorStatus#",
+    "",
+    "%#StatusPath#",
+    " %{v:lua.require('options.statusline').parent_name()} ",
+    "%#SeparatorPath#",
+    "",
+    "%#StatusGit#",
+    " %{v:lua.require('options.statusline').git_branch()} ",
+    "%#SeparatorGit#",
+    "",
+    "%#StatusNC#",
+    "%=",
+    "%#SeparatorFileType#",
+    "",
+    "%#StatusFileType#",
+    " %Y ",
+    "%#SeparatorPosition#",
+    "",
+    "%#StatusPosition#",
+    " %l/%L | %c ",
+  })
+end
+
+function M.setup(opts)
+  state.opts = vim.tbl_deep_extend("force", default_opts, opts or {})
+
+  setup_hl(state.opts.colors)
+  refresh_git_branch(true)
+
+  vim.opt.laststatus = state.opts.laststatus
+  vim.opt.statusline = build_statusline()
+
+  local group = vim.api.nvim_create_augroup("UserStatusline", { clear = true })
+
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = group,
+    callback = function()
+      setup_hl(state.opts.colors)
+    end,
+  })
+
+  vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "DirChanged" }, {
+    group = group,
+    callback = function()
+      refresh_git_branch(true)
+    end,
+  })
+end
+
+return M

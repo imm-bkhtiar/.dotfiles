@@ -1,61 +1,106 @@
-vim.opt.cursorline = true
-vim.opt.termguicolors = true
-vim.opt.winblend = 0
-vim.opt.wildoptions = 'pum'
-vim.opt.pumblend = 5
-vim.opt.background = 'dark'
-vim.opt.fillchars:append({eob = " "})
+local M = {}
 
+local palette = {
+  fg = "#C6CCE5",
+  muted = "#aaaaaa",
+  subtle = "#373B41",
+  dim = "#333333",
+  white = "#ffffff",
+  code_bg = "#282e39",
+  git_untracked = "#de5959",
+  git_modified = "#72a787",
+  diag_error = "#f7768e",
+  diag_warn = "#e0af68",
+  diag_info = "#0db9d7",
+  diag_hint = "#1abc9c",
+}
 
-local function setColor(color)
-  color = color or "retrobox"
-  vim.cmd.colorscheme(color)
+local function apply_highlights()
+  local hl = {
+    -- Core / Window
+    Normal = { bg = "none" },
+    NormalNC = { bg = "none" },
+    NormalFloat = { bg = "none" },
+    FloatBorder = { fg = palette.fg, bg = "none" },
+    MasonBorder = { fg = palette.fg, bg = "none" },
+    LazyBorder = { fg = palette.fg, bg = "none" },
 
-  vim.api.nvim_set_hl(0, "Normal", { bg = 'none'})
-  vim.api.nvim_set_hl(0, "NormalNC", { bg = 'none'})
-  vim.api.nvim_set_hl(0, "NormalFloat", { bg = 'none'})
-  vim.api.nvim_set_hl(0, "MasonBorder", { fg = "#C6CCE5", bg = 'none'})
-  vim.api.nvim_set_hl(0, "LazyBorder", { fg = "#C6CCE5", bg = 'none'})
-  vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#C6CCE5", bg = "none" })
-  -- vim.api.nvim_set_hl(0, "", { bg = 'none'})
-  --
-  vim.api.nvim_set_hl(0, "cursorline", { bg = 'none'})
-  vim.api.nvim_set_hl(0, "WinSeparator", {fg = '#373B41', bg = 'none'})
-  vim.api.nvim_set_hl(0, "Folded", { fg = "#ffffff",bg = 'none'})
-  vim.api.nvim_set_hl(0, "SignColumn", { fg = "#333333",bg = 'none'})
-  vim.api.nvim_set_hl(0, "EndOfBuffer", { fg = "#333333",bg = 'none'})
-  vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#C6CCE5",bg = 'none'})
-  vim.api.nvim_set_hl(0, "LineNr", { fg = "#373B41",bg = 'none'})
-  vim.api.nvim_set_hl(0, "MatchParen", { fg = "#C6CCE5", bg = "#373B41", bold = true})
+    -- Editor UI
+    CursorLine = { bg = "none" },
+    CursorLineNr = { fg = palette.fg, bg = "none" },
+    LineNr = { fg = palette.subtle, bg = "none" },
+    WinSeparator = { fg = palette.subtle, bg = "none" },
+    Folded = { fg = palette.white, bg = "none" },
+    SignColumn = { fg = palette.dim, bg = "none" },
+    EndOfBuffer = { fg = palette.dim, bg = "none" },
+    MatchParen = { fg = palette.fg, bg = palette.subtle, bold = true },
 
-  vim.api.nvim_set_hl(0, "Statusline", { bg = 'none',})
-  vim.api.nvim_set_hl(0, "StatuslineNC", { bg = 'none'})
+    -- Statusline
+    StatusLine = { bg = "none" },
+    StatusLineNC = { bg = "none" },
 
-  vim.api.nvim_set_hl(0, "RenderMarkdownCode", { bg = "#282e39", bold = true })
-  vim.api.nvim_set_hl(0, "Title", { fg = "#C6CCE5", bold = true })
+    -- Markdown / Headings
+    RenderMarkdownCode = { bg = palette.code_bg, bold = true },
+    Title = { fg = palette.fg, bold = true },
 
-  -- blink cmp apperance
-  vim.api.nvim_set_hl(0, "BlinkCmpMenu", { fg = "#C6CCE5", bg = "none"})
-  vim.api.nvim_set_hl(0, "BlinkCmpMenuBorder", { fg = "#C6CCE5", bg = "none" })
-  vim.api.nvim_set_hl(0, "BlinkCmpMenuSelection", { fg = "#C6CCE5", bg = "none"})
-  vim.api.nvim_set_hl(0, "BlinkCmpLabel", { fg = "#C6CCE5", bg = "none"})
-  vim.api.nvim_set_hl(0, "BlinkCmpDoc", { fg = "#aaaaaa", bg = "none" })
-  vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { fg = "#C6CCE5", bg = "none" })
-  vim.api.nvim_set_hl(0, "BlinkCmpMenuSelection", {bg = "none"})
+    -- blink.cmp
+    BlinkCmpMenu = { fg = palette.fg, bg = "none" },
+    BlinkCmpMenuBorder = { fg = palette.fg, bg = "none" },
+    BlinkCmpMenuSelection = { fg = palette.fg, bg = "none" },
+    BlinkCmpLabel = { fg = palette.fg, bg = "none" },
+    BlinkCmpDoc = { fg = palette.muted, bg = "none" },
+    BlinkCmpDocBorder = { fg = palette.fg, bg = "none" },
 
-  -- blink cmp apperance
-  vim.api.nvim_set_hl(0, "NeoTreeNormal", {fg = "#C6CCE5", bg = "none"})
-  vim.api.nvim_set_hl(0, "NeoTreeIndentMarker", {fg = "#373B41", bg = "none"})
-  vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", {fg = "#de5959", bg = "none"})
-  vim.api.nvim_set_hl(0, "NeoTreeGitModified", {fg = "#72a787", bg = "none"})
+    -- neo-tree
+    NeoTreeNormal = { fg = palette.fg, bg = "none" },
+    NeoTreeIndentMarker = { fg = palette.subtle, bg = "none" },
+    NeoTreeGitUntracked = { fg = palette.git_untracked, bg = "none" },
+    NeoTreeGitModified = { fg = palette.git_modified, bg = "none" },
 
-  -- Warna teks di dalam floating window berdasarkan tingkat keparahan
-  vim.api.nvim_set_hl(0, "DiagnosticFloatingError", { fg = "#f7768e" })
-  vim.api.nvim_set_hl(0, "DiagnosticFloatingWarn",  { fg = "#e0af68" })
-  vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo",  { fg = "#0db9d7" })
-  vim.api.nvim_set_hl(0, "DiagnosticFloatingHint",  { fg = "#1abc9c" })
+    -- Diagnostics (floating window)
+    DiagnosticFloatingError = { fg = palette.diag_error },
+    DiagnosticFloatingWarn = { fg = palette.diag_warn },
+    DiagnosticFloatingInfo = { fg = palette.diag_info },
+    DiagnosticFloatingHint = { fg = palette.diag_hint },
+  }
+
+  for group, spec in pairs(hl) do
+    vim.api.nvim_set_hl(0, group, spec)
+  end
 end
 
+function M.set_color(color)
+  color = color or "retrobox"
+  vim.cmd.colorscheme(color)
+  apply_highlights()
+end
 
-setColor("catppuccin")
+local default_guicursor = {
+  "n-v-c:block", -- Normal, Visual, Command pakai block
+  "i-ci:block", -- Insert & Command-line insert pakai block (ganti ke "i-ci:ver25" kalau mau garis vertikal)
+  "r:hor20", -- Replace pakai garis horizontal
+  "a:blinkwait300-blinkon200-blinkoff150", -- Kedipan cursor
+}
 
+function M.setup(opts)
+  opts = opts or {}
+
+  vim.opt.cursorline = true
+  vim.opt.termguicolors = true
+  vim.opt.winblend = 0
+  vim.opt.wildoptions = "pum"
+  vim.opt.pumblend = 5
+  vim.opt.background = "dark"
+  vim.opt.fillchars:append({ eob = " " })
+  vim.opt.guicursor = opts.guicursor or default_guicursor
+
+  local group = vim.api.nvim_create_augroup("UserAppearance", { clear = true })
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = group,
+    callback = apply_highlights,
+  })
+
+  M.set_color(opts.colorscheme or "catppuccin")
+end
+
+return M

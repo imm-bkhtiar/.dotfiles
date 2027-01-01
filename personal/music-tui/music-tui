@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="/home/immbkhtiar/.dotfiles/personal/music-tui"
+VENV_PY="$DIR/.venv/bin/python"
+
+if [[ -x "$VENV_PY" ]]; then
+  exec "$VENV_PY" "$DIR/player.py" "$@"
+fi
+exec python3 "$DIR/player.py" "$@"
